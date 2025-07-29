@@ -1,0 +1,103 @@
+					Projet Agence de Voyage
+		*Tables et leurs attributs
+-Administrateur(droits a voir les donnees)
+	.id_admin
+	.Nom 
+	.Prenom
+	.Email
+	.Mots de passe
+
+
+-Client
+	.id_user
+	.Nom
+	.prenom
+	.Date de naissance
+	.Lieu de naissance
+	.Nationalite
+	.Contact
+	.Email
+	.Pays de Residence
+	.Ville de Residence
+	.photo d'identite
+	.carte d'indentite
+	.Mots de passe
+	.date d'inscription
+	
+-Compagnie
+	.id_comp
+	.Nom
+	.Date de creation de la compagnie
+	.Directeur actuelle
+	.Creator(Celui qui as creer la compagnie a creer la compagnie)
+	.Personnelle(Nombre de personnelle)
+	.Capacite(Nombre de bus a disposition)
+	.Adresse(ou se trouve la compagnie)
+	.Annexe(oui ou non)
+	.Contact
+	.Email
+	.compte Mobile Money(ou bancaire)
+	.Mots de passe(password)
+
+-Personnelle
+	.id_pers
+	.Nom
+	.Prenom
+	.Date de naissance
+	.Lieu de naissance
+	.Adresse
+	.Contact
+	.Email
+	.Compagnie(cle etrangere)
+	.Poste
+	
+-Service
+	.id_serv
+	.Nom du service
+	.Cout du service
+	.Compagnie(cle etrangere)
+	.Date de depart
+	.Date d'arriver
+	.Date et Heure
+	.Bus(cle etrangere)
+	.Heure de depart
+	.Heure d'arriver
+	.Lieu de depart
+	.Lieu d'arriver
+	
+
+-Payements
+	.id_pay
+	.Montant
+	.Mode de payement
+	.Client(etrangere)
+	.service(cle etrangere)
+	.Validite(verification de la validite du payement(somme inferieur ou superieur))booleen
+	.date et heure du payement
+	
+-Bus
+	.id_bus
+	.Nom ou numero du bus
+	.capcite du Bus 
+	.Compagnie(A qui appartient le bus)
+	
+Factures
+	.id_fact
+	.Payements(cle etrangere)
+
+	
+Reservation
+	.id_reserv
+	.Client(cle etrangere)
+	.Service(cle etrangere)
+	.Date et Heure de la reservation
+	
+	
+
+
+	
+	
+	
+	
+	
+	
