@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+    {% load static%}
+<head>
+    
+    <meta charset="UTF-8">
+    <title>INSCRIPTION CLIENT</title>
+    <link rel="stylesheet" href="{% static 'css/inscription.css' %}">
+    {% block head %}
+    {% endblock %}
+</head>
+<body>
+    <div class='d-grid'>
+    <p>PAGE D'INSCRIPTION</p>
+        <form method='POST'>
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class='btn-submit' type='submit'>inscription</button>
+            <div class='message-container'>
+                {% if messages %}
+                {% for message in messages  %}
+                <p>{{message}}</p>
+                {% endfor %}
+                {% endif %}
+
+            </div>
+        </form>
+
+    </div>
+    <p id="inscription-question">Avez vous deja un compte?</p>
+    <a class="lien" href="\.">connexion</a>
+
+
+</body>
+</html>

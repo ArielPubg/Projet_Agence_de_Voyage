@@ -1,0 +1,30 @@
+{% extends 'master_accueil.html' %}
+{% block title %}
+PAGE DE CONNEXION COMPAGNIE
+{% endblock %}
+
+{% block content %}
+
+    <!-- Contenu de connexion -->
+
+                    <h1>PAGE DE CONNEXION</h1>
+                    <form method="POST">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        {% if messages %}
+                            {% for message in messages %}
+                            <div class="alert alert-info">{{ message }}</div>
+                            {% endfor %}
+                        {% endif %}
+                        <div>
+                            <button type="submit" class="btn-conexion">Connexion</button>
+                        </div>
+                    </form>
+
+                    <div class="mt-3 text-center">
+                        <a href="compInscription">s'inscrire?</a>
+                        <br/>
+                        <a href="{% url 'Connexion' %}">Retour à la page d'Accueil</a>
+                    </div>
+
+{% endblock %}

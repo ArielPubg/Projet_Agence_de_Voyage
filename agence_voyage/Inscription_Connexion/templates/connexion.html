@@ -1,0 +1,35 @@
+{% extends 'master_client.html' %}
+{% load static %}
+
+
+{% block title %}
+PAGE DE CONNEXION CLIENT
+{% endblock %}
+
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <h2 class="title">Connexion Client</h2>
+
+        <form class="form-connexion" method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="btn-connexion" type="submit">Se connecter</button>
+
+            {% if messages %}
+                {% for message in messages %}
+                <div class="message-errors">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            {% endif %}
+        </form>
+
+        <div class="links">
+            <p>Pas encore inscrit ? <a href="inscription">S'inscrire</a></p>
+            <p>Vous êtes une compagnie ? <a href="compConnexion">Connexion Compagnie</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,7 +1,5 @@
 
 
-
-
 --Creation des tables 
 --Creation de la table 'Admin'
 CREATE TABLE IF NOT EXISTS Admin(
@@ -37,6 +35,7 @@ CREATE TABLE IF NOT EXISTS Clients(
 		photoIdentite VARCHAR(255) NOT NULL,
 		carteIdentite VARCHAR(255) NOT NULL,
 		DateInscription TIMESTAMP DEFAULT CURRENT_DATE,
+		date_naissance TIMESTAMP DEFAULT CURRENT_DATE,
 		PRIMARY KEY(id_client)
 );
 
@@ -62,7 +61,6 @@ VALUES
 CREATE TABLE IF NOT EXISTS compagnie (
 		id_comp BIGSERIAL,
 		nom VARCHAR(255) NOT NULL,
-		prenom VARCHAR(255) NOT NULL,
 		Directeur_now VARCHAR(255) NOT NULL,
 		createur VARCHAR(255) NOT NULL,
 		nombrePersonnelle INT NOT NULL ,

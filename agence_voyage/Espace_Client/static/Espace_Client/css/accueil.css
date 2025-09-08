@@ -1,0 +1,76 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+
+}
+
+body{
+    display: flex;
+    flex-direction:column;
+    min-height: 200vh;
+    width: 100%;
+
+
+}
+
+.id_serv{
+    visibility: hidden;
+}
+
+#dialogue-reserv {
+      margin: 0;                 /* annule margin par défaut */
+  padding: 1.25rem;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  background: #fff;
+  max-width: 560px;
+  width: min(92vw, 560px);
+  box-sizing: border-box;
+  z-index: 10000;
+
+  /* centrage forcé */
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+/* Backdrop (lorsque showModal() est supporté) */
+#dialogue-reserv::backdrop, .echec-reservation::backdrop{
+  background: rgba(0,0,0,.45);
+  backdrop-filter: blur(1px);
+}
+
+.dialogue-reservation-info{
+   display:none;
+}
+
+.echec-reservation{
+          margin: 0;                 /* annule margin par défaut */
+  padding: 1.25rem;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  background: #fff;
+  max-width: 560px;
+  width: min(92vw, 560px);
+  box-sizing: border-box;
+  z-index: 10000;
+
+  /* centrage forcé */
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+#echec-reservation-img{
+    max-width:10%;
+    Top:50%;
+    left: 50%;
+    
+}
+

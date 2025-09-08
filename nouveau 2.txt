@@ -1,0 +1,21 @@
+DECLARE 
+       CURSOR cur_sal IS
+	   SELECT sal  FROM employe
+       somme employe.sal%TYPE
+     
+	BEGIN
+	OPEN cur_sal;
+	LOOP
+		FETCH cur_sal
+		somme=somme+cur_sal.sal
+	END LOOP
+	dbms_output.put_line("Somme de tous les salaires:"||tostring(somme));
+	CLOSE cur_sal;
+	END;
+	/
+		
+	DECLARE
+	 salaire_moyen employe%TYPE
+BEGIN
+	SELECT AVG(employe.sal) GROUP BY employe.dep INTO salaire_moyen
+	

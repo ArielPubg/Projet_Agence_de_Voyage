@@ -1,0 +1,33 @@
+#SCRIPT DE CREATION DE LA BASE
+
+CREATE TABLE PIECE(NOP NUMBER(5),
+					DESIGNATIOM\N
+#Correction 
+(REATE VIEW Service_V AS SELECT *FROM Servuce WHERE NOS IN (SELECT NOS FROM Commande
+															WHERE quantite>=100);
+#CREATION DE CREATION DE ROLE
+CREATE ROLE R_Service;
+GRANT SELECT,UPDATE ON Service_V TO R_Service;
+		
+#Structure d'un bloc de code pl/sql:
+[DECLARE]
+-definition de variables,constante,exceptions,curseurs
+BEGIN 
+	-Les instructions a executer (ordres SQL,instructions PL/SQL structures de controles)
+	[EXCEPTIONS]
+	-La recyuperation des erreurs(traitement des exceptions)
+	END;
+	
+	
+	
+	
+	
+	
+
+
+	
+	
+	
+	
+	
+
