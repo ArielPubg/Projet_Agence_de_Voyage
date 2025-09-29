@@ -1,0 +1,23 @@
+{% extends 'master_accueil.html' %}
+
+{% block title %}
+Informations
+{% endblock %}
+
+
+{% block content %}
+    <div>
+    <form class="form-information" method="POST"  enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Soumettre</button>
+    {% if messages %}
+        {% for message in messages %}
+        <p>{{ message }}</p>
+        {% endfor %}
+
+    {% endif %}
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,185 @@
+{% extends 'master_accueil.html'%}
+{% load static %}
+
+
+{% block title  %}
+    Espace Client - {{ client.nom }}
+
+{% endblock%}
+{% block content %}
+
+<div class="welcome-box">
+    <h1>Bonjour, {{ client.nom }} !</h1>
+    <p>Bienvenue dans votre espace client</p>
+    <p id="id-client">{{ client.id_client}}</p>
+
+<!-- Bouton d'affichage de tous le services-->
+<button onclick="
+    document.querySelectorAll('.all-services').forEach(function(el) {
+        el.style.display = 'block';
+    });
+    document.getElementById('btn-fermer-affichage').style.display = 'block';">Voir tous les services</button>
+    
+<button id="btn-fermer-affichage" style="display: none;" onclick="
+    document.querySelectorAll('.all-services').forEach(function(el) {
+        el.style.display = 'none';
+    });
+    document.getElementById('btn-fermer-affichage').style.display = 'none';">Fermer</button>
+
+</div>
+<!-- Dialogue echec de la reservation -->
+<dialog class='echec-reservation'>s
+    <h2> Annulation de la reservation </h2>
+    <form method="dialog">
+        <img id='echec-reservation-img' rel="stylesheet" src="{% static 'icone/Espace_Client/echec.webp' %}" alt='echec-reservation'>
+        <label>voulez-vous vraiment annuler la reservation? </label>
+       <menu>
+         <button value='default' id="btn-confirmer-echec" >oui</button>
+        <button value='cancel' id="btn-annuler-echec">Non</button>
+        </menu>
+    </form>
+</dialog>
+<!-- Services propose par touṡ les services-->
+
+<div>
+   
+    {% if services_all %}
+        <h2>Résultats de la recherche ({{ services|length }})</h2>
+        {% for service in services_all %}
+        <div class="dialogue-reservation-info" id='{{service.id_serv}}'>
+                         
+                   <!--Information qui va etre envoyer a l'Api -->
+             <p id="service-{{service.id_serv}}"><strong>Service numero:</strong> :{{  service.id_serv }}</p>
+            <p  id="nom_comp-{{service.id_serv}}" ><strong>Compagnie</strong> :{{  service.id_comp.nom }}</p>
+            <p  id="l_dep-{{service.id_serv}}"><strong>Depart:</strong> : {{ service.lieu_dep }} </p>
+            <p  id="l_arr-{{service.id_serv}}"><strong>Arrivée:</strong>{{ service.lieu_arr }}</p>
+            <p  id="d_deps-{{service.id_serv}}"><strong>Date de depart :</strong>{{ service.date_dep }} </p>
+            <p  id="d_arr-{{service.id_serv}}"><strong>Date d'arrivee: </strong>{{ service.date_arr }}</p>
+            <p  id="h_dep-{{service.id_serv}}"><strong>Heure de depart: </strong>{{ service.heure_dep }}</p>
+            <p  id="h_arr-{{service.id_serv}}"><strong>Heure d'arrivee:</strong>{{ service.heure_arr }}</p>
+            <p  id="cout-{{service.id_serv}}"><strong>Prix:</strong>{{ service.cout_serv }} </p>
+        </div>
+
+         <div  class="all-services" style="display:none;" >
+            <!-- Affichage des services -->
+            <p class='id_serv'>{{ service.id_serv }}</p>
+            <h3>{{ service.nom_serv }}</h3>
+            <p >Compagnie : {{ service.id_comp.nom }}</p>
+            <p >Trajet : {{ service.lieu_dep }} → {{ service.lieu_arr }}</p>
+            <p >Départ : {{ service.date_dep }} à {{ service.heure_dep }}</p>
+            <p >Arrivée : {{ service.date_arr }} à {{ service.heure_arr }}</p>
+            <p>Prix: {{ service.cout_serv }} </p>      
+             <button id='btn-reserver-{{ service.id_serv}}'>Réserver</button>
+            <hr>
+         </div>         
+            
+
+         
+           
+          
+        
+</div>
+        
+
+{% endfor %}
+{% else  %}
+<p>Aucun service disponible</p>
+    
+{% endif %}
+    
+
+</div>
+
+
+
+
+
+
+
+<!-- Boite de dialogue de confirmation des reservations -->
+  <dialog id="dialogue-reserv">
+                <h2> Detail de la reservation </h2>
+                <form method="dialog">
+                    <label>DETAILS DU VOYAGE </label>
+                 <div id="dialogue-text"> </div>   
+                   <menu>
+                    <button value='cancel' id="btn-annuler">Annuler</button>
+                    <button value='default' id="btn-confirmer" >Confirmer</button>
+                    </menu>
+                
+     
+                </form>
+            </dialog>
+                      
+
+<form method='POST' class="form-box">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Rechercher</button>
+    <button type="reset" onclick="document.querySelector('.affiche-services').style.display='none';">Renitialiser</button>
+</form>
+
+<div class="Alert-message">
+
+
+    {% if messages %}
+
+    {% for message in messages %}
+    <div>
+        {{ message}}
+    </div>
+ {% endfor %}
+    {% endif %}
+</div>
+   <!--  bouton renitialisations du formulaire -->
+   
+<!-- Affichage des services -->
+
+<div class="affiche-services">
+    
+
+    {% if services %}
+        <h2>Résultats de la recherche ({{ services|length }})</h2>
+        {% for service in services %}
+        <div class="dialogue-reservation-info" id='{{service.id_serv}}'>
+                         
+                   <!--Information qui va etre envoyer a l'Api -->
+            <p id="service-{{service.id_serv}}"><strong>Service numero:</strong> :{{  service.id_serv }}</p>
+            <p  id="nom_comp-{{service.id_serv}}" ><strong>Compagnie</strong> :{{  service.id_comp.nom }}</p>
+            <p  id="l_dep-{{service.id_serv}}"><strong>Depart:</strong> : {{ service.lieu_dep }} </p>
+            <p  id="l_arr-{{service.id_serv}}"><strong>Arrivée:</strong>{{ service.lieu_arr }}</p>
+            <p  id="d_deps-{{service.id_serv}}"><strong>Date de depart :</strong>{{ service.date_dep }} </p>
+            <p  id="d_arr-{{service.id_serv}}"><strong>Date d'arrivee: </strong>{{ service.date_arr }}</p>
+            <p  id="h_dep-{{service.id_serv}}"><strong>Heure de depart: </strong>{{ service.heure_dep }}</p>
+            <p  id="h_arr-{{service.id_serv}}"><strong>Heure d'arrivee:</strong>{{ service.heure_arr }}</p>
+            <p  id="cout-{{service.id_serv}}"><strong>Prix:</strong>{{ service.cout_serv }} </p>
+        </div>
+
+                  
+            <!-- Affichage des services -->
+            <p class='id_serv'>{{ service.id_serv }}</p>
+            <h3>{{ service.nom_serv }}</h3>
+            <p >Compagnie : {{ service.id_comp.nom }}</p>
+            <p >Trajet : {{ service.lieu_dep }} → {{ service.lieu_arr }}</p>
+            <p >Départ : {{ service.date_dep }} à {{ service.heure_dep }}</p>
+            <p >Arrivée : {{ service.date_arr }} à {{ service.heure_arr }}</p>
+            <p>Prix: {{ service.cout_serv }} </p>      
+             <button id='btn-reserver-{{ service.id_serv}}'>Réserver</button>
+
+         
+           
+            <hr>
+        {% endfor %}
+</div>
+        
+
+         
+           
+    {% else %}
+        <h3>Aucun service trouvé</h3>
+        <p>Essayez d'ajuster vos critères de recherche</p>
+    {% endif %}
+ <!-- Le javaScript pour les reservations -->
+ <script src="{% static 'js/Espace_Client/dialogue.js' %}"></script>
+ <script src="{% static 'js/Espace_Client/affichage_service.js' %}"></script>
+ {% endblock %}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+    {% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/gestion_compagnie/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/gestion_compagnie/style.css' %}">
+    <title>GESTION DES COMPAGNIES</title>
+</head>
+<body>
+    <!-- LE CONTENEUR -->
+    <div class="container-fluid conteneur-generale">
+        <h1>BIENVENUE {{ compagnie.nom }}</h1>
+        
+        <!-- SECTION DES SERVICES  -->
+        <div class="row section justify-content-center">  
+            <div class="col-md-3 mb-2">  <!-- mb-2 pour l'espacement mobile -->
+                <div class="bg-primary text-white text-center p-3 rounded section-element">
+                    <h5>Tableau de Bord</h5>
+                </div>
+            </div>
+            <div class="col-md-3 mb-2">
+                <div class="bg-primary text-white text-center p-3 rounded section-element">
+                    <h5>Ajouter un service</h5>
+                </div>
+            </div>
+            <div class="col-md-3 mb-2">
+                <div class="bg-primary text-white text-center p-3 rounded section-element">
+                    <h5>Gerer les services</h5>
+                </div>
+            </div>
+            <div class="col-md-3 mb-2">
+                <div id="enreg-bus" class="bg-primary text-white text-center p-3 rounded section-element">
+                    <h5>Enregistrer des Bus</h5>
+                </div>
+            </div>
+        </div>
+
+        <!-- AJOUT DES SERVICES -->
+        <form method="POST" class="border p-4 rounded bg-light shadow-sm">
+            {% csrf_token %}
+            <input type="hidden" name="form_ajouter" value="ajouter">
+                {{ form.as_div }}
+            <button type="submit" class="btn btn-primary mt-3">Ajouter</button>
+        </form>
+
+        <!--ERREUR CHAMPS-->
+      
+
+                <!-- Affichage DES MESSAGES  -->
+                {% if messages %}
+                    <div class="mt-3">
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!--ENREGISTREMENT DES BUS -->
+        <div class="row mt-5  Bus">
+            <div class="col-md-12 ">
+                <h4>ENREGISTREMENT DES BUS</h4>
+                <form method="POST"  class="border p-4 rounded bg-light shadow-sm">
+                    {% csrf_token %}
+                    <input type="hidden" name="bus" value="bus">
+                    {{ formBus.as_div }}
+                    <button type="submit" class="btn btn-primary mt-3">Ajouter</button>
+                </form>
+                
+
+            </div>
+        </div>
+
+        <!-- GERER LES SERVICES (MODIFIER,SUPPRIMER) -->
+
+        <div class="row mt-5 gestion-service">
+            <div class="col-md-12 d-flex flex-column">
+                {% csrf_token %}
+                {% if services %}
+                {% for service in services   %}
+                  <form action="">
+                    <input type="text" name="form_modifier"   value="{{service.nom_serv}}" readonly>
+                    <input type="text" name="form_modifier"  value="{{service.cout_serv}}" readonly>
+                    <input type="text" name="form_modifier" value="{{service.id_bus.id_bus}}" readonly>
+                    <input type="text" name="form_modifier"  value="{{service.date_dep}}" readonly>
+                    <input type="text" name="form_modifier"  value="{{service.date_arr}}" readonly>
+                    <input type="text" name="form_modifier"  value="{{service.heure_dep}}" readonly>
+                    <input type="text" name="form_modifier"  value="{{service.heure_arr}}" readonly>
+                    <input type="text" name="form_modifier"  value="{{service.lieu_dep}}" readonly>
+                    <input type="text" name="form_modifier"  value="modifier" value="{{service.lieu_arr}}" id="">
+        
+                    <button type="submit"  class="btn btn-primary mt-3"></button>
+                  </form>
+                {% endfor %}
+                {% else %}
+                <div class="alert-danger">
+
+                    Aucun Service disponible pour le moment
+                </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div> <!-- Fermeture correcte du container-fluid -->
+</body>
+</html>
